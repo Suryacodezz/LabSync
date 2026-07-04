@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #102542, #2f5d9f);
+
+    color:#212529;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar{
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+.navbar-brand{
+    font-size:24px;
+    font-weight:700;
+}
+
+.navbar .btn{
+    border-radius:10px;
+}
+
+/* ---------- Welcome Card ---------- */
+
+.welcome-card{
+    background:white;
+    color:grey;
+    border-radius:15px;
+    padding:35px;
+    box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.welcome-card h2{
+    font-weight:700;
+}
+
+.welcome-card p{
+    margin-bottom:0;
+    font-size:17px;
+}
+
+/* ---------- Cards ---------- */
+
+.card{
+    border:none;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,.08);
+    transition:all .35s ease;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(0,0,0,.18);
+}
+.menu-card{
+    transition:.3s;
+    cursor:pointer;
+}
+
+.menu-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 22px rgba(0,0,0,.15);
+    min-height:170px;
+}
+
+.menu-icon{
+    font-size:45px;
+    color:#0d6efd;
+}
+
+.logout-icon{
+    color:#dc3545;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+    border-radius:10px;
+    transition:all .3s ease;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(0,0,0,.20);
+}
+
+/* ---------- Forms ---------- */
+
+.form-control,
+.form-select{
+    border-radius:10px;
+    transition:all .3s ease;
+}
+
+.form-control:hover,
+.form-select:hover{
+    border-color:#0d6efd;
+    box-shadow:0 0 12px rgba(13,110,253,.25);
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#0d6efd;
+    box-shadow:0 0 15px rgba(13,110,253,.35);
+}
+
+/* ---------- Tables ---------- */
+
+.table{
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.table-hover tbody tr:hover{
+    background:#f5f9ff;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert{
+    border-radius:12px;
+}
+
+/* ---------- Badges ---------- */
+
+.badge{
+    border-radius:20px;
+    padding:8px 12px;
+    font-size:13px;
+}
+
+/* ---------- Page Containers ---------- */
+
+.page-card{
+    background:white;
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ---------- Text ---------- */
+
+.text-muted{
+    color:#6c757d !important;
+}
+/* Student Profile */
+
+.profile-card{
+
+    border:none;
+
+    border-radius:15px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+
+}
+
+.profile-title{
+
+    color:#0d6efd;
+
+    font-weight:700;
+
+}
+
+.profile-card p{
+
+    margin-bottom:14px;
+
+}
+
+.profile-card strong{
+
+    color:#555;
+
+    font-size:14px;
+
+}
+
+.profile-card span{
+
+    font-size:16px;
+
+    font-weight:600;
+
+}
+.profile-card table th{
+
+    color:#555;
+
+    font-weight:600;
+
+    width:40%;
+
+}
+
+.profile-card table td{
+
+    font-weight:500;
+
+    color:#212529;
+
+}
+.notification-card{
+    background:#f8fffb;
+    border:1px solid #cde8d5;
+    border-radius:15px;
+    padding:18px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.notification-list{
+    max-height:220px;
+    overflow-y:auto;
+}
+
+.notification-item{
+    background:#fff;
+    border:1px solid #ececec;
+    border-radius:10px;
+    padding:12px 16px;
+    margin-bottom:10px;
+}
+
+.notification-item:last-child{
+    margin-bottom:0;
+}
+
+.notification-item strong{
+    color:#198754;
+}
+
+.notification-item small{
+    display:block;
+    margin-top:6px;
+}
+
+.notification-item .btn{
+    min-width:115px;
+}
+.notification-card.border-danger{
+    border:1px solid #dc3545;
+    background:#fff5f5;
+}
+/* Login Page Effects */
+
+.login-card{
+    transition:all .35s ease;
+}
+
+.login-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 50px rgba(0,0,0,.35);
+}
+
+.login-header{
+    transition:all .3s ease;
+}
+
+.login-card:hover .login-header{
+    filter:brightness(110%);
+}
+
+.input-group .btn{
+    transition:all .3s ease;
+}
+
+.input-group .btn:hover{
+    box-shadow:0 0 12px rgba(13,110,253,.35);
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>My Bookings</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+background: linear-gradient(135deg, #0a192f, #112240, #233554);
+      }
+
+        .navbar{
+            box-shadow:0 4px 10px rgba(0,0,0,.15);
+        }
+
+        .page-title{
+            color:#0d6efd;
+            font-weight:700;
+        }
+
+        .table-card{
+            background:white;
+            border-radius:15px;
+            padding:25px;
+            box-shadow:0 8px 20px rgba(0,0,0,.08);
+        }
+
+        tbody tr:hover{
+            background:#f4f9ff;
+            transition:.25s;
+        }
+
+        .badge{
+            padding:8px 12px;
+            font-size:13px;
+        }
+
+        .btn{
+            border-radius:8px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="/student/dashboard">
+
+            <i class="bi bi-pc-display-horizontal"></i>
+            Lab Equipment Booking Portal
+
+        </a>
+
+        <a href="/student/dashboard"
+           class="btn btn-light">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <h2 class="page-title mb-4">
+
+        <i class="bi bi-calendar-check-fill"></i>
+
+        My Bookings
+
+    </h2>
+
+    <div class="table-card">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-primary">
+
+            <tr>
+
+                <th>Equipment</th>
+                <th>Booking Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th class="text-center">Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="booking : ${bookings}">
+
+                <td class="fw-semibold"
+                    th:text="${booking.equipmentName}"></td>
+
+                <td th:text="${booking.bookingDate}"></td>
+
+                <td th:text="${booking.startTime}"></td>
+
+                <td th:text="${booking.endTime}"></td>
+
+                <td>
+
+                    <span th:if="${booking.status=='Pending'}"
+                          class="badge bg-warning text-dark"
+                          th:text="${booking.status}"></span>
+                    <span th:if="${booking.status=='Waiting List'}"
+                          class="badge bg-primary">
+                         Waiting List
+                      </span>
+
+                    <span th:if="${booking.status=='Approved'}"
+                          class="badge bg-success"
+                          th:text="${booking.status}"></span>
+
+                    <span th:if="${booking.status=='Overdue'}"
+                          class="badge bg-danger">
+                        Overdue
+                    </span>
+
+                    <span th:if="${booking.status=='Submitted'}"
+                          class="badge bg-info"
+                          th:text="${booking.status}"></span>
+
+                    <span th:if="${booking.status=='Late Submitted'}"
+                          class="badge bg-secondary">
+                        Late Submitted
+                    </span>
+
+                    <span th:if="${booking.status=='Completed'}"
+                          class="badge bg-primary"
+                          th:text="${booking.status}"></span>
+
+                    <span th:if="${booking.status=='Rejected'}"
+                          class="badge bg-danger"
+                          th:text="${booking.status}"></span>
+
+                    <span th:if="${booking.status=='Cancelled'}"
+                          class="badge bg-secondary"
+                          th:text="${booking.status}"></span>
+                    <span th:if="${booking.status=='Cancelled by Admin'}"
+                          class="badge bg-danger">
+    Cancelled by Admin
+</span>
+
+                </td>
+
+                <td th:text="${booking.remarks}"></td>
+
+                <td class="text-center">
+
+                    <!-- Approved -->
+
+                    <div th:if="${booking.status=='Approved'}">
+
+                        <a th:href="@{/student/receipt/{id}(id=${booking.bookingId})}"
+                           class="btn btn-secondary btn-sm mb-2">
+
+                            <i class="bi bi-file-earmark-pdf"></i>
+
+                            Receipt
+
+                        </a>
+
+                        <br>
+
+                        <a th:href="@{/student/submit/{id}(id=${booking.bookingId})}"
+                           class="btn btn-warning btn-sm"
+                           onclick="return confirm('Have you finished using the equipment and returned it to the lab?');">
+
+                            <i class="bi bi-box-arrow-in-down"></i>
+
+                            Submit Equipment
+
+                        </a>
+
+                    </div>
+
+                    <!-- Overdue -->
+
+                    <a th:if="${booking.status=='Overdue'}"
+                       th:href="@{/student/submit/{id}(id=${booking.bookingId})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Submit returned equipment?');">
+
+                        <i class="bi bi-exclamation-circle"></i>
+
+                        Submit Late
+
+                    </a>
+
+                    <!-- Submitted -->
+
+                    <span th:if="${booking.status=='Submitted'}"
+                          class="badge bg-info">
+
+                        Waiting for Verification
+
+                    </span>
+
+                    <!-- Late Submitted -->
+
+                    <span th:if="${booking.status=='Late Submitted'}"
+                          class="badge bg-secondary">
+
+                        Waiting for Verification
+
+                    </span>
+                    <div th:if="${booking.status=='Waiting List'}">
+
+                    <span class="badge bg-primary mb-2">
+                          Waiting for Administrator Decision
+                    </span>
+
+                        <br>
+
+                        <a th:href="@{/student/booking/cancel/{id}(id=${booking.bookingId})}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure you want to cancel this booking request?');">
+
+                            <i class="bi bi-x-circle"></i>
+                            Cancel Request
+
+                        </a>
+
+                    </div>
+                    <!-- Completed -->
+
+                    <span th:if="${booking.status=='Completed'}"
+                          class="badge bg-success mb-2">
+
+                        Returned
+
+                    </span>
+
+                    <!-- Pending -->
+
+                    <a th:if="${booking.status=='Pending'}"
+                       th:href="@{/student/booking/cancel/{id}(id=${booking.bookingId})}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure you want to cancel this booking?');">
+
+                        <i class="bi bi-x-circle"></i>
+
+                        Cancel
+
+                    </a>
+
+                    <!-- Rejected -->
+
+                    <span th:if="${booking.status=='Rejected'}"
+                          class="text-muted">
+
+                        --
+
+                    </span>
+
+                    <!-- Cancelled -->
+
+                    <span th:if="${booking.status=='Cancelled'}"
+                          class="text-muted">
+
+                        Cancelled
+
+                    </span>
+                    <!-- Cancelled by Admin -->
+                    <span th:if="${booking.status=='Cancelled by Admin'}"
+                          class="text-danger fw-bold">
+                          Booking Not Approved
+                    </span>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

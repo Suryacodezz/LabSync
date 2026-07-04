@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <title>Available Equipment</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body{
+background: linear-gradient(135deg, #0a192f, #112240, #233554);
+        }
+
+        .navbar{
+            box-shadow:0 3px 10px rgba(0,0,0,.15);
+        }
+
+        .page-title{
+            font-weight:700;
+            color:#0d6efd;
+        }
+
+        .table-card{
+            background:white;
+            border-radius:15px;
+            padding:25px;
+            box-shadow:0 8px 20px rgba(0,0,0,.08);
+        }
+
+        table tbody tr{
+            transition:.25s;
+        }
+
+        table tbody tr:hover{
+            background:#f1f8ff;
+        }
+
+        .badge{
+            font-size:14px;
+            padding:8px 12px;
+        }
+
+        .btn{
+            border-radius:8px;
+        }
+
+        .search-box{
+            max-width:350px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold"
+           href="/student/dashboard">
+
+            <i class="bi bi-pc-display-horizontal"></i>
+            Lab Equipment Booking Portal
+
+        </a>
+
+        <a href="/student/dashboard"
+           class="btn btn-light btn-sm">
+
+            <i class="bi bi-arrow-left"></i>
+            Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="page-title">
+
+            <i class="bi bi-tools"></i>
+
+            Available Equipment
+
+        </h2>
+
+        <input
+                type="text"
+                id="searchInput"
+                class="form-control search-box"
+                placeholder="Search Equipment...">
+
+    </div>
+
+
+    <div th:if="${param.success}"
+         class="alert alert-success alert-dismissible fade show">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <span th:text="${param.success}"></span>
+
+        <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert">
+        </button>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <table class="table table-hover align-middle">
+
+            <thead class="table-primary">
+
+            <tr>
+
+                <th>Equipment</th>
+
+                <th>Category</th>
+
+                <th>Available</th>
+
+                <th>Location</th>
+
+                <th>   Status</th>
+
+                <th class="text-center">Action</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody id="equipmentTable">
+
+            <tr th:each="equipment : ${equipmentList}">
+
+                <td class="fw-semibold"
+                    th:text="${equipment.equipmentName}">
+                </td>
+
+                <td>
+
+                    <span class="badge bg-info"
+                          th:text="${equipment.category}">
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <span class="fw-bold"
+                          th:text="${equipment.availableQuantity}">
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <i class="bi bi-geo-alt-fill text-danger"></i>
+
+                    <span th:text="${equipment.location}"></span>
+
+                </td>
+                <td>
+
+                    <div th:if="${equipment.availableQuantity > 0}">
+        <span class="badge bg-success">
+            Available
+            (<span th:text="${equipment.availableQuantity}"></span> /
+            <span th:text="${equipment.totalQuantity}"></span>)
+        </span>
+                    </div>
+
+                    <div th:if="${equipment.availableQuantity == 0}">
+        <span class="badge bg-danger">
+            Currently Issued
+            (0 /
+            <span th:text="${equipment.totalQuantity}"></span>)
+        </span>
+
+                        <br>
+
+                        <small class="text-danger">
+                            All units are currently issued.
+                            You can still place a booking request.
+                            The administrator will verify your selected time slot.
+                        </small>
+                    </div>
+
+                </td>
+                <td class="text-center">
+
+                    <a th:href="@{/booking/{id}(id=${equipment.equipmentId})}"
+                       class="btn btn-primary">
+
+                        <i class="bi bi-calendar-plus"></i>
+                        Book Now
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+    const searchInput=document.getElementById("searchInput");
+
+    searchInput.addEventListener("keyup",function(){
+
+        let filter=this.value.toLowerCase();
+
+        let rows=document.querySelectorAll("#equipmentTable tr");
+
+        rows.forEach(function(row){
+
+            let text=row.innerText.toLowerCase();
+
+            row.style.display=text.includes(filter)?"":"none";
+
+        });
+
+    });
+
+</script>
+
+</body>
+
+</html>
